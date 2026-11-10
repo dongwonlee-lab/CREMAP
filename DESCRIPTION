@@ -1,14 +1,17 @@
 Package: CREMAP
-Title: Cell-Type-Specific Regulatory Element Mapping with PLS-SVD
+Title: Covariance-of-Residuals-Based Enhancer-Gene Mapping
 Version: 0.1.0
 Authors@R:
     person("Duc", "Nguyen", role = c("aut", "cre"),
            email = "ngocduc.nguyen@childrens.harvard.edu")
-Description: Memory-efficient reimplementation of scMultiMap for inferring
-    cell-type-specific peak-gene associations from single-cell multimodal data.
-    Includes cross-modal residual adjustment (PLS-SVD) to correct for unmodeled
-    cell-state confounding, and Rcpp/RcppArmadillo sparse column-by-column IRLS to avoid
-    densifying the full count matrix.
+Description: A confounder-aware, count-based model for enhancer-gene link
+    inference from single-cell multi-omics data. It (1) models gene and peak
+    counts with cell-specific sequencing depth under a moment-based or
+    per-feature negative binomial variance model, (2) estimates latent factors
+    of shared variation from the genome-wide covariance between gene and peak
+    residuals, (3) removes these factors from the residuals, and (4) tests the
+    covariance between each gene and its candidate peaks across the cells of a
+    cell type.
 License: GPL-3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

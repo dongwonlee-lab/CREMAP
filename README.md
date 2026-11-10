@@ -1,8 +1,8 @@
 # CREMAP
 
-**C**ell-type-specific **RE**gulatory Element **MA**pping with **P**LS-SVD
+**C**ovariance-of-**R**esiduals-based **E**nhancer-gene **Map**ping
 
-A memory-efficient reimplementation of [scMultiMap](https://github.com/ChangSuBiostats/scMultiMap) for inferring peak-gene associations from single-cell multimodal data, with cross-modal residual adjustment (PLS-SVD) for unmodeled cell-state confounding. CREMAP uses Rcpp/RcppArmadillo sparse column-by-column processing to avoid densifying count matrices.
+A confounder-aware, count-based model for enhancer-gene link inference from single-cell multi-omics data. It (1) models gene expression and peak accessibility counts with cell-specific sequencing depth, using either a moment-based (`"moment"`) or a per-feature negative binomial (`"mle"`) variance model, (2) estimates latent factors of shared variation from the genome-wide covariance between gene and peak residuals, (3) removes these factors from the residuals, and (4) tests the covariance between each gene and its candidate peaks across the cells of a cell type. CREMAP uses Rcpp/RcppArmadillo sparse column-by-column processing to avoid densifying count matrices and increase memory efficiency.
 
 ## Installation
 
