@@ -1,0 +1,18 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+Rplots.pdf
+
+# Compiled code
+src/*.o
+src/*.so
+src/*.dll
+
+# OS
+.DS_Store
+
+# Local tool folders
+.claude/
+CLAUDE.md

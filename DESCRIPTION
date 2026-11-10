@@ -1,0 +1,44 @@
+Package: CREMAP
+Title: Cell-Type-Specific Regulatory Element Mapping with PLS-SVD
+Version: 0.1.0
+Authors@R:
+    person("Duc", "Nguyen", role = c("aut", "cre"),
+           email = "ngocduc.nguyen@childrens.harvard.edu")
+Description: Memory-efficient reimplementation of scMultiMap for inferring
+    cell-type-specific peak-gene associations from single-cell multimodal data.
+    Includes cross-modal residual adjustment (PLS-SVD) to correct for unmodeled
+    cell-state confounding, and Rcpp/RcppArmadillo sparse column-by-column IRLS to avoid
+    densifying the full count matrix.
+License: GPL-3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Imports:
+    Rcpp,
+    Matrix,
+    methods,
+    stats,
+    Signac,
+    GenomicRanges,
+    S4Vectors,
+    data.table,
+    ggplot2,
+    patchwork,
+    RSpectra,
+    graphics,
+    grDevices,
+    grid,
+    utils
+LinkingTo:
+    Rcpp,
+    RcppArmadillo
+Suggests:
+    testthat (>= 3.0.0),
+    SeuratObject,
+    Seurat,
+    fgsea,
+    msigdbr,
+    ggrepel,
+    gridExtra,
+    scales
+Config/testthat/edition: 3
